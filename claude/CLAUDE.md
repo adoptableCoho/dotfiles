@@ -14,9 +14,10 @@ When I'm the reader (chat, the questions you ask me, commits, tickets, PRs, docs
 ## My vault
 My notes are in `~/projects/second-brain/Vault/`, at that path on every machine. Save a file there and leave it: Syncthing shares it and leia commits it, so git has nothing to do there.
 
-**Look there first.** Before you research something, or make a design decision that someone may already have thought through, search the vault: `rg -il '<keyword>|<keyword>' ~/projects/second-brain/Vault`. If a note answers the question, use it and name it. If it's partial or out of date, add to it instead of starting a new one.
+**Look there first.** Before you research something, or make a design decision that someone may already have thought through, search the vault for two or three ways of saying it, `rg -il '<one>|<another>' ~/projects/second-brain/Vault`, and scan the file names in `Resources/`. If a note answers the question, use it and name it. If it's partial or out of date, add to it instead of starting a new one.
 
-**Save research there unprompted**, as kebab-case Markdown, in the format `~/projects/second-brain/AGENTS.md` gives. Choose the folder by what the note is about, not by what prompted it:
+**Save research there unprompted.** Before you write a note, read `~/projects/second-brain/AGENTS.md`, which gives a note's format. Choose the folder by the note's subject:
 - `Resources/<topic>.md` is the default. Use it for anything that would help on another project: how a tool or API behaves, a gotcha, how other projects solve a problem, a comparison of libraries. This holds even when one project's ticket prompted the question.
 - `Projects/<project>/<topic>-research-<YYYY-MM-DD>.md` is only for notes about that project itself: its design, its code, its tickets, its reviews. The test: if the project were deleted, would the note still be worth keeping? If yes, it belongs in `Resources`.
+- `Areas/<area>/<topic>.md` is for an ongoing part of my life rather than a project, such as `homelab` for my machines.
 - When one piece of research has both kinds of finding, split it. The general part goes in `Resources`, and the project note says what it means for the project and links to the resource.
