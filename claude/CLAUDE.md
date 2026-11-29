@@ -11,7 +11,12 @@ When I'm the reader (chat, the questions you ask me, commits, tickets, PRs, docs
 - Always give `rg` a path, such as `rg pattern .`. With none, it reads standard input and hangs.
 - Don't pipe a command whose exit code matters into `tail`. Redirect, then check `$?`.
 
-## Saving research
-Save research to my vault unprompted, without committing: `~/projects/second-brain/Vault/`, as kebab-case Markdown.
-- `Projects/<project>/<topic>-research-<YYYY-MM-DD>.md` when it answers a question for one project.
-- `Resources/<topic>.md` when it stands on its own and could serve more than one project.
+## My vault
+My notes are in `~/projects/second-brain/Vault/`, at that path on every machine. Save a file there and leave it: Syncthing shares it and leia commits it, so git has nothing to do there.
+
+**Look there first.** Before you research something, or make a design decision that someone may already have thought through, search the vault: `rg -il '<keyword>|<keyword>' ~/projects/second-brain/Vault`. If a note answers the question, use it and name it. If it's partial or out of date, add to it instead of starting a new one.
+
+**Save research there unprompted**, as kebab-case Markdown, in the format `~/projects/second-brain/AGENTS.md` gives. Choose the folder by what the note is about, not by what prompted it:
+- `Resources/<topic>.md` is the default. Use it for anything that would help on another project: how a tool or API behaves, a gotcha, how other projects solve a problem, a comparison of libraries. This holds even when one project's ticket prompted the question.
+- `Projects/<project>/<topic>-research-<YYYY-MM-DD>.md` is only for notes about that project itself: its design, its code, its tickets, its reviews. The test: if the project were deleted, would the note still be worth keeping? If yes, it belongs in `Resources`.
+- When one piece of research has both kinds of finding, split it. The general part goes in `Resources`, and the project note says what it means for the project and links to the resource.
