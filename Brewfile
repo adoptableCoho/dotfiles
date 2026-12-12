@@ -44,6 +44,9 @@ go "golang.org/x/tools/gopls"
 cargo "create-tauri-app"
 # Reviews snapshot test changes one at a time, as jig's coding standards ask.
 cargo "cargo-insta"
+# Runs jig's tests: its make targets call `cargo nextest`. Homebrew's build
+# is prebuilt, where `cargo install` would compile it.
+brew "cargo-nextest"
 uv "graphifyy"
 # npm packages are in bootstrap.sh: brew bundle runs npm without nvm's Node.
 
