@@ -53,12 +53,18 @@ you want back, add a line to `repos.txt`.
 | `git/gitconfig` | `~/.gitconfig` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` |
-| `herdr/config.toml` | `~/.config/herdr/config.toml` |
+| `rex/init.lua` | `~/.config/rex/init.lua` |
 | `ghostty/config` (Mac only) | `~/Library/Application Support/com.mitchellh.ghostty/config` |
 
-herdr's Claude Code and Codex hooks aren't in the table. herdr owns those
-scripts and rewrites them on every update, so `bootstrap.sh` runs
-`herdr integration install` for each agent instead of linking copies.
+Rex's skill and its Claude Code and Codex hooks aren't in the table. Rex owns
+them and rewrites them when it updates, so `bootstrap.sh` runs
+`rex skill setup` instead of linking copies.
+
+Rex itself comes from outside Homebrew. On a Mac, install Rex.app by hand
+before running `bootstrap.sh`, which stops and says so if it's missing. On
+Linux, `bootstrap.sh` installs Rex into `~/.local/bin` with a server that
+starts at boot. To upgrade it there, run its install script again:
+`curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user`.
 
 `~/.claude/CLAUDE.md` is the global Claude preferences file. `sbx` shares it
 read-only into every sandbox, so the host file is the single source of truth for
