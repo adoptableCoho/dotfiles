@@ -25,8 +25,8 @@ link "$repo/shell/zprofile" "$HOME/.zprofile"
 link "$repo/shell/zshenv" "$HOME/.zshenv"
 link "$repo/git/gitconfig" "$HOME/.gitconfig"
 
-mkdir -p "$HOME/.config/herdr"
-link "$repo/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+mkdir -p "$HOME/.config/rex"
+link "$repo/rex/init.lua" "$HOME/.config/rex/init.lua"
 
 # The Ghostty config binds Cmd keys, so it's Mac only.
 if [ "$(uname -s)" = Darwin ]; then

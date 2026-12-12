@@ -152,14 +152,44 @@ for package in oxlint prettier; do
   fi
 done
 
-step "herdr's Claude Code and Codex hooks"
-# herdr writes and updates each hook script and the agent's config entry for it
-# itself, so none of them are kept in this repo.
-for agent in claude codex; do
-  if ! herdr integration status | grep -q "^$agent: current"; then
-    herdr integration install "$agent"
+step "Rex"
+# Rex holds the terminal sessions, here and on every host the laptop drives.
+# On a Mac it comes with Rex.app, which has no Homebrew cask, so it's installed
+# by hand. A Mac reached only over SSH, like han, needs nothing more: the first
+# connection starts the account's server from the app.
+# On Linux it goes into ~/.local/bin without sudo, with a server that starts at
+# boot. Installed if missing, never upgraded, like the Brewfile.
+if [ "$os" = Darwin ]; then
+  rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+  if [ ! -x "$rex" ]; then
+    echo "Rex.app isn't in /Applications. Install it from"
+    echo "https://www.superlogical.com/rex/docs/installation, then run this again."
+    exit 1
   fi
-done
+else
+  rex="$HOME/.local/bin/rex"
+  if [ ! -x "$rex" ]; then
+    curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user
+  fi
+fi
+# Rex's skill, and its hooks that tell Claude Code and Codex which Rex pane
+# they're in. Rex writes and updates them itself, so they aren't kept here.
+"$rex" skill setup --agent claude --agent codex
+
+# herdr held the sessions before Rex. Its hooks would fail once it's gone, so
+# they come out first. Stopping its server ends any session still in it.
+if command -v herdr >/dev/null 2>&1; then
+  step "Removing herdr"
+  for agent in claude codex; do
+    herdr integration uninstall "$agent" || true
+  done
+  herdr server stop || true
+  if brew list herdr >/dev/null 2>&1; then
+    brew uninstall herdr
+  fi
+  rm -f "$HOME/.local/bin/herdr"
+fi
+rm -rf "$HOME/.config/herdr"
 
 # On a Mac these come from the Brewfile as apps.
 if [ "$os" = Linux ]; then

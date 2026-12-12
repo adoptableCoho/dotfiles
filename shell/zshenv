@@ -1,4 +1,4 @@
-# PATH for every zsh, including a non-interactive `ssh host 'herdr ...'`, which
+# PATH for every zsh, including a non-interactive `ssh host 'claude ...'`, which
 # reads this file and no other. .zprofile sets Homebrew's again for login
 # shells, since on a Mac /etc/zprofile reorders PATH after this runs.
 for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
@@ -23,11 +23,15 @@ export CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR=1
 #
 # Claude Code's normal login lives in the macOS Keychain, which only a desktop
 # session can read. A shell entered over SSH can't, so Claude Code reports
-# "not logged in". A token from `claude setup-token` lives in a file instead.
+# "not logged in". Neither can a shell in a Rex session on a host such as han:
+# its Rex server was started over SSH, and its shells have no $SSH_CONNECTION,
+# only Rex's $REX_BLOCK. A token from `claude setup-token` lives in a file
+# instead.
 #
-# Only over SSH, because this token can make model requests but can't start
-# Remote Control sessions or reach claude.ai connectors. A desktop session keeps
-# the full login.
+# Only over SSH or in Rex, because this token can make model requests but
+# can't start Remote Control sessions or reach claude.ai connectors. A desktop
+# session outside Rex keeps the full login. On the laptop there's no token
+# file, so Rex shells there keep the full login too.
 #
 # Here rather than in .zshrc because .zshenv is the only file zsh reads for a
 # non-interactive `ssh host 'claude -p ...'`.
@@ -35,6 +39,6 @@ export CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR=1
 # Make the token with `claude setup-token`, then save it, readable only by you:
 #   (umask 077; mkdir -p ~/.config/claude; printf %s '<token>' > ~/.config/claude/oauth-token)
 # Tokens last a year and expire with no warning from Claude Code.
-if [[ -n $SSH_CONNECTION && -r ~/.config/claude/oauth-token ]]; then
+if [[ ( -n $SSH_CONNECTION || -n $REX_BLOCK ) && -r ~/.config/claude/oauth-token ]]; then
   export CLAUDE_CODE_OAUTH_TOKEN="$(<~/.config/claude/oauth-token)"
 fi
