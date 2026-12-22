@@ -11,6 +11,7 @@ When I'm the reader (chat, the questions you ask me, commits, tickets, PRs, docs
 - In Bash, `rg` and `fd`, never `grep` and `find`.
 - Always give `rg` a path, such as `rg pattern .`. With none, it reads standard input and hangs.
 - Don't pipe a command whose exit code matters into `tail`. Redirect, then check `$?`.
+- To show me a file or a link, run `rex open <file-or-url>` when `REX_BLOCK` is set, so it opens on the computer I'm using. Otherwise use `open`. Make a page one self-contained HTML file: Rex sends a folder as a zip, which I then have to open by hand.
 
 ## My vault
 My notes are in `~/projects/second-brain/Vault/`, at that path on every machine. Save a file there and leave it: Syncthing shares it and leia commits it.
