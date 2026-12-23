@@ -11,7 +11,8 @@ When I'm the reader (chat, the questions you ask me, commits, tickets, PRs, docs
 - In Bash, `rg` and `fd`, never `grep` and `find`.
 - Always give `rg` a path, such as `rg pattern .`. With none, it reads standard input and hangs.
 - Don't pipe a command whose exit code matters into `tail`. Redirect, then check `$?`.
-- To show me a file or a link, run `rex open <file-or-url>` when `REX_BLOCK` is set, so it opens on the computer I'm using. Otherwise use `open`. Make a page one self-contained HTML file: Rex sends a folder as a zip, which I then have to open by hand.
+- Write anything I'll read as a file, such as a report, a plan or a set of drafts, as one self-contained HTML page, not Markdown. This doesn't cover text with its own home: repo docs, vault notes, tickets, commits and PRs.
+- To show me a file or a link, run `rex open <file-or-url>` when `REX_BLOCK` is set, so it opens on the computer I'm using. When Rex refuses a file because the terminal is on that same computer, run `open <file>`. Without `REX_BLOCK`, use `open`.
 
 ## My vault
 My notes are in `~/projects/second-brain/Vault/`, at that path on every machine. Save a file there and leave it: Syncthing shares it and leia commits it.
